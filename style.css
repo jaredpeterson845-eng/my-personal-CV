@@ -1,0 +1,279 @@
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* TOP AND BOTTOM MENU */
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    background-color: #1e3a5f;
+}
+
+.nav-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 18px;
+    border-radius: 5px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background-color: #93c5fd;
+    color: #102a43;
+}
+
+/* MOVING NAME */
+.name-banner {
+    width: 100%;
+    overflow: hidden;
+    background-color: #dbeafe;
+    padding: 10px 0;
+    white-space: nowrap;
+}
+
+.moving-name {
+    display: inline-block;
+    font-size: 48px;
+    font-weight: bold;
+    color: #1e3a5f;
+    animation: moveName 12s linear infinite;
+}
+
+@keyframes moveName {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100vw);
+    }
+}
+
+/* PAGE SECTIONS */
+.page-section {
+    display: none;
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* HEADINGS */
+h2 {
+    color: #1e3a5f;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #2563a6;
+    margin: 20px 0 10px;
+}
+
+/* HOME PAGE PHOTO */
+.profile-photo {
+    display: block;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #2563eb;
+    border-radius: 8px;
+}
+
+/* HORIZONTAL RULE */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #64748b;
+    margin: 25px 0;
+}
+
+/* ABOUT ME */
+.about-block p {
+    margin-bottom: 15px;
+    color: #334155;
+}
+
+.about-block strong {
+    color: #1e293b;
+}
+
+/* PERSONAL EXPERIENCE TABLE */
+.cv-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid green;
+}
+
+.cv-table th,
+.cv-table td {
+    border: 1px solid green;
+    padding: 12px;
+    text-align: left;
+}
+
+.cv-table th {
+    background-color: lightblue;
+    color: #102a43;
+}
+
+.cv-table tbody tr:nth-child(even) {
+    background-color: #f0f8ff;
+}
+
+/* CONTACT DETAILS */
+#page-contacts p {
+    margin-bottom: 10px;
+}
+
+.email-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #2563a6;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.email-link:hover {
+    background-color: #1e3a5f;
+}
+
+/* CONTACT FORM */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+}
+
+.contact-form label {
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.contact-form button {
+    width: 120px;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2563a6;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #1e3a5f;
+}
+
+/* FORM VALIDATION MESSAGES */
+.error {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+}
+
+/* HOBBIES PAGE - LIGHT BLUE BACKGROUND */
+#page-hobbies {
+    background-color: lightblue;
+}
+
+#page-hobbies ol,
+#page-hobbies ul {
+    padding-left: 30px;
+    margin-bottom: 20px;
+}
+
+#page-hobbies li {
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 40px;
+    background-color: #1e3a5f;
+    text-align: center;
+}
+
+.copyright {
+    color: green;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* SMALL SCREENS */
+@media (max-width: 600px) {
+    .menu {
+        gap: 5px;
+    }
+
+    .nav-btn {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .moving-name {
+        font-size: 36px;
+    }
+
+    .page-section {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .cv-table {
+        font-size: 13px;
+    }
+
+    .cv-table th,
+    .cv-table td {
+        padding: 8px;
+    }
+}

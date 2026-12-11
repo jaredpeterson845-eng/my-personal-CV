@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peterson Mochehe Jared - Personal Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TOP MENU -->
+    <nav class="menu" aria-label="Top Menu">
+        <a href="#home" data-page="home" class="nav-btn active">Home</a>
+        <a href="#experience" data-page="experience" class="nav-btn">Personal experience</a>
+        <a href="#contacts" data-page="contacts" class="nav-btn">Contacts</a>
+        <a href="#hobbies" data-page="hobbies" class="nav-btn">Hobbies</a>
+    </nav>
+
+    <!-- MOVING NAME -->
+    <div class="name-banner">
+        <span class="moving-name">Peterson Mochehe Jared</span>
+    </div>
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page-section active">
+
+        <img src="profile-cropped.jpg"
+             alt="Peterson Mochehe Jared"
+             class="profile-photo">
+
+        <hr>
+
+        <div class="about-block">
+            <h2>About Me</h2>
+
+            <p>
+                <strong>Names:</strong> Peterson Mochehe Jared.
+            </p>
+
+            <p>
+                <strong>Course:</strong> BSc. in Mathematics and Computing
+                (IT &amp; Software Development).
+            </p>
+
+            <p>
+                <strong>Background:</strong> I am based in Kenya with a
+                strong interest in programming, structured problem-solving,
+                web technologies, and practical computing systems.
+            </p>
+
+            <p>
+                <strong>After My Course:</strong> I hope to grow as a
+                full-stack software developer, build useful digital
+                solutions for real-world needs, and continue expanding
+                my skills in software engineering and cybersecurity.
+            </p>
+        </div>
+    </section>
+
+    <!-- PERSONAL EXPERIENCE PAGE -->
+    <section id="page-experience" class="page-section">
+
+        <h2>Personal Experience (CV)</h2>
+
+        <table class="cv-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Institutions attended</th>
+                    <th>Awards given</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>2024 – Present</td>
+                    <td>Kisii University</td>
+                    <td>Academic Merit &amp; Coursework Completion</td>
+                </tr>
+
+                <tr>
+                    <td>2024</td>
+                    <td>Cisco Networking Academy</td>
+                    <td>Introduction to Cybersecurity &amp; Ethical Hacker Certificates</td>
+                </tr>
+
+                <tr>
+                    <td>2020 – 2023</td>
+                    <td>Secondary School Education</td>
+                    <td>KCSE Completion &amp; Student Leadership Recognition</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- CONTACTS PAGE -->
+    <section id="page-contacts" class="page-section">
+
+        <h2>Contacts</h2>
+
+        <p><strong>Phone / WhatsApp:</strong> +254 714 554 041</p>
+        <p><strong>Email:</strong> jaredpeterson845@gmail.com</p>
+        <p><strong>Location:</strong> Kisii, Kenya</p>
+
+        <a href="mailto:jaredpeterson845@gmail.com?subject=Portfolio%20Inquiry"
+           class="email-link">Email me</a>
+
+        <hr>
+
+        <!-- FORM BELOW THE HORIZONTAL RULE -->
+        <h3>Send a Message</h3>
+
+        <form class="contact-form" id="contactForm">
+
+    <label for="name">Your Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Your Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
+
+    <button type="submit">Submit</button>
+    <p id="formStatus" role="status"></p>
+
+</form>
+    </section>
+
+    <!-- HOBBIES PAGE -->
+    <section id="page-hobbies" class="page-section">
+
+        <h2>Hobbies</h2>
+
+        <h3>Ordered List (Top Priorities)</h3>
+
+        <ol>
+            <li>Writing and testing code (HTML, CSS, JavaScript, Python, C)</li>
+            <li>Songwriting and experimenting with vocal arrangements</li>
+            <li>Exploring networking, Linux, and cybersecurity concepts</li>
+        </ol>
+
+        <h3>Unordered List (Other Interests)</h3>
+
+        <ul>
+            <li>Reading tech tutorials and documentation</li>
+            <li>Listening to music</li>
+            <li>Collaborating on software and digital ideas</li>
+        </ul>
+    </section>
+
+    <!-- FOOTER WITH SAME MENU -->
+    <footer>
+
+        <nav class="menu" aria-label="Bottom Menu">
+            <a href="#home" data-page="home" class="nav-btn active">Home</a>
+            <a href="#experience" data-page="experience" class="nav-btn">Personal experience</a>
+            <a href="#contacts" data-page="contacts" class="nav-btn">Contacts</a>
+            <a href="#hobbies" data-page="hobbies" class="nav-btn">Hobbies</a>
+        </nav>
+
+        <p class="copyright">
+            &copy; 2026 Peterson Mochehe Jared. All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // NAVIGATION
+       const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    // Check whether all fields are filled
+    if (name === "" || email === "" || message === "") {
+        formStatus.textContent = "Please fill in all fields before submitting.";
+        formStatus.className = "error";
+        return;
+    }
+
+    // Validate email address
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        formStatus.textContent = "Please enter a valid email address.";
+        formStatus.className = "error";
+        return;
+    }
+
+    formStatus.textContent = "All fields have been filled successfully!";
+    formStatus.className = "success";
+
+    contactForm.reset();
+});
+    </script>
+
+</body>
+</html>
